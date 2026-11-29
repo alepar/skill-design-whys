@@ -1,19 +1,15 @@
 # skill-design-whys
 
-An agent skill for deciding how to fix a defect. `design-whys` is five whys with two changes: the chain ends at the
-design rules the defect passes through instead of at one root cause, and each rule gets a keep, narrow or replace
-verdict that has to rest on evidence collected from the code.
+An agent skill for a step-back: deciding between another local fix and a redesign when local fixes in one area keep
+failing or repeating. `design-whys` starts from the design instead of the patch. It describes the design in which the
+defect could not occur, puts the burden of proof on whatever stands in the way of it, and recommends the largest step
+toward it that removes the harm now.
 
-Use it when a proposed fix adds a guard, cap or special case, lands in a different component from the one where the
-defect shows, repeats or undoes an earlier fix, or touches an interface or recorded format. The skill text says who
-should run it (a fresh agent that has not seen the proposed fix), what the record contains, and what a second reader
-checks.
-
-Status: experimental. In a trial on nine landed fixes, a strong model asked only "how should this be fixed?" reached
-the owner's fix at least as often as this skill did. What the skill added was a per-rule record that can be checked
-against the code, fewer sound rules loosened, and a simplest-design note that often described where the product went
-next. Its fixes were more cautious than the owner's. The current text was revised against that result and has not
-been re-tested.
+Status: experimental. In a trial on thirteen landed fixes, scored blind against what the owner did, this shape was
+the closest of four approaches where the owner went on to change a rule or another component, and the furthest where
+the owner fixed locally. It leans toward change, and it loosened more rules the owner wanted kept than a plain "how
+should this be fixed?" did. Use it where local fixing has already been tried, not as the default for every defect.
+An earlier, rule-by-rule version of this skill erred the other way (too cautious); it is in the history.
 
 ## Install
 
@@ -29,5 +25,5 @@ Any harness that reads `SKILL.md` folders can load it the same way.
 
 ## Use
 
-Ask for it by name ("run design-whys on this defect"), or `/design-whys` in Claude Code. Give it the defect and the
-confirmed facts; hold the proposed fix back until it has returned its verdicts.
+Ask for it by name ("run design-whys on this defect"), or `/design-whys` in Claude Code. Give it the defect, the
+confirmed facts and the earlier fixes in the same area, and leave out any fix already proposed.
