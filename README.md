@@ -9,8 +9,11 @@ defect shows, repeats or undoes an earlier fix, or touches an interface or recor
 should run it (a fresh agent that has not seen the proposed fix), what the record contains, and what a second reader
 checks.
 
-Status: experimental. The wording has not yet been shown to beat a plain step-back question on defects it was not
-tuned on.
+Status: experimental. In a trial on nine landed fixes, a strong model asked only "how should this be fixed?" reached
+the owner's fix at least as often as this skill did. What the skill added was a per-rule record that can be checked
+against the code, fewer sound rules loosened, and a simplest-design note that often described where the product went
+next. Its fixes were more cautious than the owner's. The current text was revised against that result and has not
+been re-tested.
 
 ## Install
 
